@@ -1,0 +1,19 @@
+
+
+services:
+  db:
+    image: ankane/pgvector:latest # veya kullandığın pgvector imajı
+    container_name: learntube_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Aşağıdaki satır, db ilk kurulduğunda eklentiyi otomatik aktif eder
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:

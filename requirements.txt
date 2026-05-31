@@ -1,0 +1,15 @@
+youtube-transcript-api
+ollama
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+streamlit
+python-dotenv
+pydantic
+python-jose[cryptography]
+httpx
+python-multipart
+groq
+
+
